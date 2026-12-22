@@ -10,7 +10,10 @@ st.write('Enter transaction details to predict if it is fraudulent or not.')
 st.divider()
 
 step = st.number_input('Step (Hour of Transaction)', min_value=1, max_value=744, value=1, step=1)
-transaction_type = st.selectbox('Transaction Type', ['CASH_IN', 'CASH_OUT', 'DEBIT', 'PAYMENT', 'TRANSFER'])
+# main.ipynb drops every transaction to a merchant account (nameDest starting with 'M')
+# before training, which removes all PAYMENT rows. The model's OneHotEncoder only knows
+# these four types and raises an error for any other value, so PAYMENT is not offered.
+transaction_type = st.selectbox('Transaction Type', ['CASH_IN', 'CASH_OUT', 'DEBIT', 'TRANSFER'])
 amount = st.number_input('Transaction Amount', min_value=0.0, step=0.01)
 oldbalanceOrg = st.number_input('Old Balance of Origin Account', min_value=0.0, step=0.01)
 newbalanceOrig = st.number_input('New Balance of Origin Account', min_value=0.0, step=0.01)
